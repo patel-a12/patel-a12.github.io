@@ -104,6 +104,14 @@ nav a:hover {
   text-decoration: underline;
 }
 
+/* Set by script.js on the link for the section on screen */
+nav a[aria-current="true"] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
 /* ---------- Hero ---------- */
 .hero {
   padding-block: 3rem var(--section-space);

@@ -8,3 +8,5 @@
 ## Problems and fixes
 
 ## Limitations
+
+- Fonts load from Google Fonts, so visitors' browsers contact Google's servers.
