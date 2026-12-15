@@ -247,6 +247,19 @@ footer p {
     font-size: 1.125rem;
   }
 
+  /* Pin the nav (the header's only content) while scrolling */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--bg); /* hides text scrolling underneath */
+  }
+
+  /* Nav jumps stop below the pinned nav (~65px tall) */
+  main > section {
+    scroll-margin-top: 4rem;
+  }
+
   .hero {
     padding-top: 5rem;
   }
