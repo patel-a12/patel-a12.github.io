@@ -1,25 +1,27 @@
 // Highlight the nav link for the section currently on screen.
 // Without JavaScript nothing changes: the nav links still jump to each section.
+const LINE = 90; // px from the top of the screen, just below the pinned nav (~65px tall)
 const links = [...document.querySelectorAll('nav a[href^="#"]')];
 const sections = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-let currentId = null;
+const onScreen = (el) => { const r = el.getBoundingClientRect(); return r.bottom > LINE && r.top < innerHeight; };
 
-function setCurrent(id) {
-  currentId = id;
+function update() {
+  // Current = the last section whose top has passed the line.
+  let current = sections.filter((s) => s.getBoundingClientRect().top <= LINE).pop();
+  // At the bottom, short sections can't reach the line: use the clicked one if visible, else the last.
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+    const clicked = sections.find((s) => "#" + s.id === location.hash);
+    current = clicked && onScreen(clicked) ? clicked : sections[sections.length - 1];
+  }
   for (const a of links) {
-    if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "true");
+    if (current && a.getAttribute("href") === "#" + current.id) a.setAttribute("aria-current", "true");
     else a.removeAttribute("aria-current");
   }
 }
 
 if ("IntersectionObserver" in window) {
-  // Watch a thin band about halfway down the screen; the section crossing it is "current".
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) setCurrent(entry.target.id);
-      else if (entry.target.id === currentId) setCurrent(null);
-    }
-  }, { rootMargin: "-45% 0px -50% 0px" });
-
-  sections.forEach((section) => observer.observe(section));
+  // Re-check when anything crosses the line, or when the footer comes fully into view.
+  const observer = new IntersectionObserver(update, { rootMargin: `-${LINE}px 0px 0px 0px`, threshold: [0, 1] });
+  document.querySelectorAll("main > *, footer").forEach((el) => observer.observe(el));
+  window.addEventListener("hashchange", update); // a click at the bottom may not scroll the page
 }
