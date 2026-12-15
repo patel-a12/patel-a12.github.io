@@ -273,6 +273,52 @@ footer p {
   }
 }
 
+/* ---------- Wide screens: nav becomes a left sidebar ----------
+   64rem (1024px) fits a 12rem sidebar + the 68ch column (~789px)
+   + a ~15px scrollbar (~996px total) without squeezing. */
+@media (min-width: 64rem) {
+  :root {
+    --sidebar: 12rem;
+  }
+
+  /* Two columns: sidebar | content. The header spans both rows so
+     its sticky positioning lasts the whole page. */
+  body {
+    display: grid;
+    grid-template-columns: var(--sidebar) minmax(0, 1fr);
+    grid-template-areas:
+      "nav main"
+      "nav footer";
+    max-width: calc(var(--sidebar) + var(--measure) + 2 * var(--gutter));
+    margin-inline: auto;
+  }
+
+  header {
+    grid-area: nav;
+    align-self: start;   /* only as tall as set below, so sticky can work */
+    height: 100vh;       /* full-height divider at every scroll position */
+    max-width: none;
+    margin: 0;
+    padding-inline: 0 var(--gutter);
+    border-right: 1px solid var(--rule);
+  }
+
+  main {
+    grid-area: main;
+  }
+
+  footer {
+    grid-area: footer;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 4.5rem 0 0;  /* first link lines up with the name */
+    border-bottom: none;
+  }
+}
+
 /* ---------- Reduced motion ----------
    The page has no motion today; this is a safety net so any
    future motion is switched off for people who ask for that. */
