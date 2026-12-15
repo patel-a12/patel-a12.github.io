@@ -1,0 +1,278 @@
+/* ==========================================================
+   "Ledger" — calm and precise, like a well-kept financial report.
+   Mobile-first: base rules are for phones; the media query at
+   the bottom adds room on wider screens.
+   ========================================================== */
+
+/* ---------- Design tokens ---------- */
+:root {
+  /* Colors (all text pairs checked against WCAG AA) */
+  --bg: #F7F9FB;
+  --text: #0F1E2E;    /* 15.98:1 on --bg */
+  --muted: #4A5A6A;   /*  6.72:1 on --bg */
+  --accent: #1F6F5C;  /*  5.71:1 on --bg; white on it is 6.02:1 */
+  --rule: #D5DDE5;    /* decorative dividers only */
+
+  /* Fonts (fallbacks show while web fonts load) */
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  /* Layout */
+  --measure: 68ch;    /* comfortable line length */
+  --gutter: 1.25rem;  /* side padding on small screens */
+  --section-space: 2.5rem;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: break-word; /* long words or links wrap instead of overflowing */
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Visible keyboard focus on every link and the button */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- Page column ---------- */
+header,
+main,
+footer {
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- Nav ---------- */
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem 0;
+  display: flex;
+  flex-wrap: wrap;        /* links flow onto a second line on narrow phones */
+  gap: 0.25rem 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+nav a {
+  display: inline-block;
+  padding-block: 0.5rem;  /* taller tap target */
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding-block: 3rem var(--section-space);
+}
+
+.hero h1 {
+  margin: 0 0 0.75rem;
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+.hero p {
+  margin: 0 0 0.25rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+/* ---------- Sections ---------- */
+main > section {
+  padding-block: var(--section-space);
+  border-top: 1px solid var(--rule);
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+}
+
+h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+}
+
+/* ---------- Featured project ---------- */
+/* Subtitle: the paragraph right after the project title */
+#project h3 + p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Team note: the last paragraph in the section */
+#project > p:last-child {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Key-finding bar chart. Labels are real text (read by screen
+   readers); the bars are empty and only visual. */
+.finding-bars {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.bar-label {
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums; /* digits line up */
+}
+
+.bar-track {
+  display: block;
+  height: 6px;
+  background: var(--rule); /* the full track = 100% */
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent); /* width is set in the HTML: 34% / 63% */
+}
+
+/* ---------- Ledger-style lists (Experience, Contact) ---------- */
+#experience ul,
+#contact ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#experience li,
+#contact li {
+  padding-block: 0.75rem;
+}
+
+#experience li + li,
+#contact li + li {
+  border-top: 1px solid var(--rule);
+}
+
+/* ---------- Resume button ---------- */
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.button:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  padding-block: 2rem 3rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+footer p {
+  margin: 0;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* ---------- Wider screens (tablet and up) ---------- */
+@media (min-width: 48rem) {
+  :root {
+    --section-space: 3.5rem;
+  }
+
+  body {
+    font-size: 1.125rem;
+  }
+
+  .hero {
+    padding-top: 5rem;
+  }
+
+  .hero h1 {
+    font-size: 3.25rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+}
+
+/* ---------- Reduced motion ----------
+   The page has no motion today; this is a safety net so any
+   future motion is switched off for people who ask for that. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Windows high-contrast mode ----------
+   Background colors are removed there, which would hide the bars. */
+@media (forced-colors: active) {
+  .bar-track {
+    border: 1px solid CanvasText;
+  }
+
+  .bar-fill {
+    background: CanvasText;
+  }
+}
