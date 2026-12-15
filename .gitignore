@@ -5,3 +5,6 @@ desktop.ini
 
 # Editor settings
 .vscode/
+
+# Local Claude Code config (test server)
+.claude/
